@@ -5,9 +5,9 @@
 **GitHub account:** [`fatimamuhammadbashir`](https://github.com/fatimamuhammadbashir)
 **Purpose:** Move the whole internship portfolio to another computer without losing context, test evidence, pending work, or deployment constraints.
 
-This repository is a **central handoff only**. The actual code lives in 13 separate GitHub repositories: seven FIP Beginner capstones and six B-track projects (B4–B9). All of them are pushed to `main`. The working trees are clean as of this snapshot.
+This repository is a **central handoff only**. The actual code lives in 14 separate GitHub repositories: eight FIP Beginner capstones and six B-track projects (B4-B9). All of them are pushed to `main`. The working trees are clean as of this snapshot.
 
-> **Live deployment verified on 4 December 2026.** All seven Beginner capstones are deployed to Vercel and each was checked end-to-end:
+> **Live deployment verified on 4 December 2026.** All eight Beginner capstones are deployed to Vercel and each was checked end-to-end:
 >
 > - Policy Desk - <https://fip-policy-desk.vercel.app>
 > - Lesson Studio - <https://fip-lesson-studio.vercel.app>
@@ -16,6 +16,7 @@ This repository is a **central handoff only**. The actual code lives in 13 separ
 > - Triage Desk - <https://fip-triage-desk.vercel.app>
 > - Rubric Lens - <https://fip-rubric-lens.vercel.app>
 > - Wordbank - <https://fip-wordbank.vercel.app>
+> - Study Lantern - <https://fip-study-lantern.vercel.app>
 >
 > Vercel functions use ephemeral `/tmp` storage, so records created on the live demos may reset when a function instance recycles. Run the local browser server for persistent data.
 
@@ -34,6 +35,7 @@ This repository is a **central handoff only**. The actual code lives in 13 separ
 | 05 | Education Helpdesk Routing Assistant | **Triage Desk** | Complete browser app + Vercel deployment | **182 passed** | **3 passed / 1 file** | `c3b9ae8` |
 | 06 | Exam Rubric Interpretation Assistant | **Rubric Lens** | Complete browser app + Vercel deployment | **185 passed** | **3 passed / 1 file** | `68a06a5` |
 | 07 | Curriculum Vocabulary Companion | **Wordbank** | Complete browser app + Vercel deployment | **194 passed** | **3 passed / 1 file** | `11a51a9` |
+| 08 | Study Goal Reflection Assistant | **Study Lantern** | Complete browser app + Vercel deployment | **93 passed** | **25 passed / 6 files** | `3f171f2` |
 
 ### B-track projects (B4–B9)
 
@@ -75,6 +77,7 @@ The central repo does **not** contain the project source. Clone each project rep
 | `C:\Users\PC\FIP-Capstone\Beginner\05-Education-Helpdesk-Routing-Assistant` | `https://github.com/fatimamuhammadbashir/education-helpdesk-routing-assistant` |
 | `C:\Users\PC\FIP-Capstone\Beginner\06-Exam-Rubric-Interpretation-Assistant` | `https://github.com/fatimamuhammadbashir/exam-rubric-interpretation-assistant` |
 | `C:\Users\PC\FIP-Capstone\Beginner\07-Curriculum-Vocabulary-Companion` | `https://github.com/fatimamuhammadbashir/curriculum-vocabulary-companion` |
+| `C:\Users\PC\FIP-Capstone\Beginner\08-Study-Goal-Reflection-Assistant` | `https://github.com/fatimamuhammadbashir/study-goal-reflection-assistant` |
 
 ### B-track
 
@@ -135,6 +138,7 @@ git clone https://github.com/fatimamuhammadbashir/study-flashcard-generation-ser
 git clone https://github.com/fatimamuhammadbashir/education-helpdesk-routing-assistant.git
 git clone https://github.com/fatimamuhammadbashir/exam-rubric-interpretation-assistant.git
 git clone https://github.com/fatimamuhammadbashir/curriculum-vocabulary-companion.git
+git clone https://github.com/fatimamuhammadbashir/study-goal-reflection-assistant.git
 git clone https://github.com/fatimamuhammadbashir/b4-web-foundations-and-apis.git
 git clone https://github.com/fatimamuhammadbashir/b5-data-handling-python.git
 git clone https://github.com/fatimamuhammadbashir/b6-statistics-linear-algebra-visualization.git
@@ -190,6 +194,9 @@ After that, `git push` succeeded. Do this first if a push is rejected on the new
 | 07 Wordbank | `py -3.13 -m unittest discover -s tests` | **194 passed** |
 | 07 Wordbank frontend | `cd frontend; npm test` | **3 passed / 1 file** |
 | 07 Wordbank frontend | `cd frontend; npm run build` | Passed |
+| 08 Study Lantern | `py -3.13 -m unittest discover -s tests` | **93 passed** |
+| 08 Study Lantern frontend | `cd frontend; npm test` | **25 passed / 6 files** |
+| 08 Study Lantern frontend | `cd frontend; npm run build` | Passed: 337.80 kB JS / 101.46 kB gzip; 45.77 kB CSS / 9.07 kB gzip |
 
 ### Browser QA already completed
 
@@ -597,7 +604,62 @@ Vite development port is **5178**. Feedback storage defaults to `var/` locally a
 
 ---
 
-## 12. B-track details
+## 12. Project 08 - Study Goal Reflection Assistant (Study Lantern)
+
+**Repo:** <https://github.com/fatimamuhammadbashir/study-goal-reflection-assistant>
+**Local:** `C:\Users\PC\FIP-Capstone\Beginner\08-Study-Goal-Reflection-Assistant`
+**State:** Complete browser app, CLI, JSON API, demo and deployment. **93 Python tests + 25 frontend tests pass.** Clean at `3f171f2`.
+**Live:** <https://fip-study-lantern.vercel.app>
+
+### What it does
+
+Turns a short self-reported study journal into a bounded, confirmable weekly goal. It extracts literal focus and barrier cues, proposes a workload from reported time and confidence, retrieves reviewed reflective prompts, and waits for confirmation. Confirmed goals accept self-reported check-ins and produce a progress summary plus one rule-based next action.
+
+### The central guardrail
+
+A journal cannot establish ability. Study Lantern therefore:
+
+- labels all confidence and check-in data as self-reported;
+- uses confidence only to cap the number of proposed sessions;
+- requires confirmation before a goal is saved;
+- withholds averages and trend language until at least two check-ins;
+- uses process success criteria, never grades or mastery claims;
+- never calls an external model or predicts a result.
+
+### Routes
+
+`/`, `/goals`, `/goals/:goalId`, `/how-it-works`, 404.
+
+### Run and test
+
+```powershell
+cd C:\Users\PC\FIP-Capstone\Beginner\08-Study-Goal-Reflection-Assistant
+py -3.13 -m unittest discover -s tests -v
+py -3.13 demo.py
+cd frontend
+npm install
+npm test
+npm run build
+cd ..
+py -3.13 app.py serve-ui
+```
+
+Vite development port is **5179**. Runtime server storage defaults to `var/goals/`.
+
+### Deployment note
+
+The Vercel function filesystem is ephemeral, so the browser keeps confirmed goals in `localStorage` and calls the stateless `/api/compute` endpoint to recompute summaries, next actions and prompts. A goal link is therefore local to the browser that created it. The local server and CLI still use the durable JSON goal store.
+
+### Verification
+
+- Python: **93 passed**.
+- Frontend: **25 passed / 6 files**.
+- Production build passed.
+- Live: `/api/health`, JS/CSS assets, proposal → confirmation → one check-in → second check-in and `/api/compute` all returned the expected results.
+- Saved goals do not contain the raw journal or selected cue sentences.
+
+---
+## 13. B-track details
 
 ### B4 — Student Results API
 
@@ -659,7 +721,7 @@ LangChain tools wrapping two free, keyless public APIs:
 
 ---
 
-## 13. Security and repository hygiene
+## 14. Security and repository hygiene
 
 The following are excluded and must stay excluded:
 
@@ -698,7 +760,7 @@ Rules:
 
 ---
 
-## 14. Vercel deployment status (verified)
+## 15. Vercel deployment status (verified)
 
 ### Account and projects
 
@@ -715,6 +777,7 @@ All seven projects are deployed to production and were verified on 4 December 20
 | 05 | Triage Desk | <https://fip-triage-desk.vercel.app> | `fip-triage-desk` |
 | 06 | Rubric Lens | <https://fip-rubric-lens.vercel.app> | `fip-rubric-lens` |
 | 07 | Wordbank | <https://fip-wordbank.vercel.app> | `fip-wordbank` |
+| 08 | Study Lantern | <https://fip-study-lantern.vercel.app> | `fip-study-lantern` |
 
 ### Architecture
 
@@ -766,7 +829,7 @@ vercel deploy --prod --yes --project <project-name>
 
 ---
 
-## 15. Open items / TODO
+## 16. Open items / TODO
 
 ### Completed
 
@@ -774,7 +837,7 @@ vercel deploy --prod --yes --project <project-name>
 - [x] Add dedicated web-server tests for Project 4.
 - [x] Build browser apps for Projects 5, 6 and 7.
 - [x] Decide the hosting architecture: static Vite + Vercel Python function per app.
-- [x] Deploy and verify all seven Beginner capstones.
+- [x] Deploy and verify all eight Beginner capstones.
 - [x] Add verified live URLs to project READMEs and this handoff.
 - [x] Keep runtime data, `.env`, `node_modules`, `dist`, `var/` and build output out of Git.
 
@@ -784,7 +847,7 @@ vercel deploy --prod --yes --project <project-name>
 - [x] Add frontend API tests to Projects 5, 6 and 7.
 - [ ] Run axe-core audits on Projects 1, 2, 4, 5, 6 and 7 (Project 3 already has a clean record).
 - [ ] Add recorded browser QA notes for Projects 1, 2, 4, 5, 6 and 7 similar to Project 3's 26/26 record.
-- [ ] Consider a small static portfolio index linking all 13 repos and the seven live demos.
+- [ ] Consider a small static portfolio index linking all 14 repos and the eight live demos.
 - [ ] Confirm whether B1-B3 exist elsewhere; they are absent from this workspace.
 - [ ] B6 and B7: complete FIP submission.
 - [ ] B8: capture live OpenAI evidence when credits are available.
@@ -800,7 +863,7 @@ vercel deploy --prod --yes --project <project-name>
 
 ---
 
-## 16. Quick command reference
+## 17. Quick command reference
 
 ### Python tests
 
@@ -843,6 +906,9 @@ python rubrics.py serve-ui
 
 # Project 7
 python vocab.py serve-ui
+
+# Project 8
+python app.py serve-ui
 ```
 
 Then open <http://127.0.0.1:8000>.
@@ -858,6 +924,7 @@ Then open <http://127.0.0.1:8000>.
 | 05 Triage Desk | 8000 | 5176 |
 | 06 Rubric Lens | 8000 | 5177 |
 | 07 Wordbank | 8000 | 5178 |
+| 08 Study Lantern | 8000 | 5179 |
 
 Only one app can own port 8000 at a time. Pass `--port` where supported.
 
@@ -881,11 +948,11 @@ git push -u origin main
 
 ---
 
-## 17. Handoff verification record
+## 18. Handoff verification record
 
 | Check | Result |
 |---|---|
-| All 13 project working trees clean after pushes | Yes |
+| All 14 project working trees clean after pushes | Yes |
 | Project 1 pushed | `0739085` |
 | Project 2 pushed | `4fadb67` |
 | Project 3 pushed | `d65b728` |
@@ -893,11 +960,12 @@ git push -u origin main
 | Project 5 complete | `c3b9ae8` |
 | Project 6 complete | `68a06a5` |
 | Project 7 complete | `11a51a9` |
+| Project 8 complete | `3f171f2` |
 | B4-B9 already clean and current | Yes |
 | Secrets/build/runtime files staged | None found |
 | Central handoff repo | Updated separately |
 | Vercel login | Complete as `fatimamuhammadbashir79-7749` |
-| Live URLs verified | Seven of seven |
-| Live workflow checks | Seven of seven |
+| Live URLs verified | Eight of eight |
+| Live workflow checks | Eight of eight |
 
 If something below disagrees with a project README, the project README is the source of truth for that project's commands and architecture. This handoff is the source of truth for **cross-project state and next steps**.
