@@ -31,9 +31,9 @@ This repository is a **central handoff only**. The actual code lives in 13 separ
 | 02 | Lesson Plan Prompt Workflow | **Lesson Studio** | Complete browser app + Vercel deployment | **140 passed** | No test script configured | `4fadb67` |
 | 03 | Classroom Notice Summarization Pipeline | **Notice Studio** | Complete browser app + Vercel deployment | **102 passed** | **42 passed / 10 files** | `d65b728` |
 | 04 | Study Flashcard Generation Service | **Lesson Foundry** | Complete browser app + Vercel deployment | **153 passed** | **40 passed / 9 files** | `d59b9f7` |
-| 05 | Education Helpdesk Routing Assistant | **Triage Desk** | Complete browser app + Vercel deployment | **182 passed** | Production build | `36d761e` |
-| 06 | Exam Rubric Interpretation Assistant | **Rubric Lens** | Complete browser app + Vercel deployment | **185 passed** | Production build | `8ef855f` |
-| 07 | Curriculum Vocabulary Companion | **Wordbank** | Complete browser app + Vercel deployment | **194 passed** | Production build | `192a010` |
+| 05 | Education Helpdesk Routing Assistant | **Triage Desk** | Complete browser app + Vercel deployment | **182 passed** | **3 passed / 1 file** | `c3b9ae8` |
+| 06 | Exam Rubric Interpretation Assistant | **Rubric Lens** | Complete browser app + Vercel deployment | **185 passed** | **3 passed / 1 file** | `68a06a5` |
+| 07 | Curriculum Vocabulary Companion | **Wordbank** | Complete browser app + Vercel deployment | **194 passed** | **3 passed / 1 file** | `11a51a9` |
 
 ### B-track projects (B4–B9)
 
@@ -181,11 +181,14 @@ After that, `git push` succeeded. Do this first if a push is rejected on the new
 | 04 Lesson Foundry | `py -3.13 -m unittest discover -s tests` | **153 passed** |
 | 04 Lesson Foundry frontend | `cd frontend; npm test` | **40 passed / 9 files** |
 | 05 Triage Desk | `py -3.13 -m unittest discover -s tests` | **182 passed** |
+| 05 Triage Desk frontend | `cd frontend; npm test` | **3 passed / 1 file** |
 | 06 Rubric Lens | `py -3.13 -m unittest discover -s tests` | **185 passed** |
+| 06 Rubric Lens frontend | `cd frontend; npm test` | **3 passed / 1 file** |
 | 04 Lesson Foundry frontend | `cd frontend; npm run build` | Passed: 339.99 kB JS / 102.93 kB gzip; 37.37 kB CSS / 7.89 kB gzip |
 | 05 Triage Desk frontend | `cd frontend; npm run build` | Passed |
 | 06 Rubric Lens frontend | `cd frontend; npm run build` | Passed |
 | 07 Wordbank | `py -3.13 -m unittest discover -s tests` | **194 passed** |
+| 07 Wordbank frontend | `cd frontend; npm test` | **3 passed / 1 file** |
 | 07 Wordbank frontend | `cd frontend; npm run build` | Passed |
 
 ### Browser QA already completed
@@ -478,7 +481,7 @@ Static Vite build plus `api/index.py`. Vercel rewrites `/api/*` to the function 
 
 **Repo:** <https://github.com/fatimamuhammadbashir/education-helpdesk-routing-assistant>
 **Local:** `C:\Users\PC\FIP-Capstone\Beginner\05-Education-Helpdesk-Routing-Assistant`
-**State:** Complete browser app, CLI, JSON API and deployment. **182 Python tests pass.** Clean at `36d761e`.
+**State:** Complete browser app, CLI, JSON API and deployment. **182 Python tests pass.** Clean at `c3b9ae8`.
 **Live:** <https://fip-triage-desk.vercel.app>
 
 ### What it does
@@ -518,7 +521,7 @@ Vite development port is **5176**. Runtime storage defaults to `var/` locally an
 
 **Repo:** <https://github.com/fatimamuhammadbashir/exam-rubric-interpretation-assistant>
 **Local:** `C:\Users\PC\FIP-Capstone\Beginner\06-Exam-Rubric-Interpretation-Assistant`
-**State:** Complete browser app, CLI, JSON API and deployment. **185 Python tests pass.** Clean at `8ef855f`.
+**State:** Complete browser app, CLI, JSON API and deployment. **185 Python tests pass.** Clean at `68a06a5`.
 **Live:** <https://fip-rubric-lens.vercel.app>
 
 ### What it does
@@ -558,7 +561,7 @@ Vite development port is **5177**. Runtime storage defaults to `var/` locally an
 
 **Repo:** <https://github.com/fatimamuhammadbashir/curriculum-vocabulary-companion>
 **Local:** `C:\Users\PC\FIP-Capstone\Beginner\07-Curriculum-Vocabulary-Companion`
-**State:** Complete browser app, CLI, JSON API and deployment. **194 Python tests pass.** Clean at `192a010`.
+**State:** Complete browser app, CLI, JSON API and deployment. **194 Python tests pass.** Clean at `11a51a9`.
 **Live:** <https://fip-wordbank.vercel.app>
 
 ### What it does
@@ -778,7 +781,7 @@ vercel deploy --prod --yes --project <project-name>
 ### Quality follow-ups
 
 - [ ] Add a frontend test script and tests to Project 2.
-- [ ] Add frontend tests to Projects 5, 6 and 7.
+- [x] Add frontend API tests to Projects 5, 6 and 7.
 - [ ] Run axe-core audits on Projects 1, 2, 4, 5, 6 and 7 (Project 3 already has a clean record).
 - [ ] Add recorded browser QA notes for Projects 1, 2, 4, 5, 6 and 7 similar to Project 3's 26/26 record.
 - [ ] Consider a small static portfolio index linking all 13 repos and the seven live demos.
@@ -811,7 +814,7 @@ py -3.13 -m unittest discover -s tests -v
 ```powershell
 cd frontend
 npm install
-npm test          # Projects 1, 3 and 4
+npm test          # Projects 1, 3, 4, 5, 6 and 7
 npm run build     # All seven
 ```
 
@@ -887,9 +890,9 @@ git push -u origin main
 | Project 2 pushed | `4fadb67` |
 | Project 3 pushed | `d65b728` |
 | Project 4 complete | `d59b9f7` |
-| Project 5 complete | `36d761e` |
-| Project 6 complete | `8ef855f` |
-| Project 7 complete | `192a010` |
+| Project 5 complete | `c3b9ae8` |
+| Project 6 complete | `68a06a5` |
+| Project 7 complete | `11a51a9` |
 | B4-B9 already clean and current | Yes |
 | Secrets/build/runtime files staged | None found |
 | Central handoff repo | Updated separately |
