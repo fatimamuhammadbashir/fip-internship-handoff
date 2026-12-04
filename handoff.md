@@ -27,13 +27,13 @@ This repository is a **central handoff only**. The actual code lives in 13 separ
 
 | # | Project | Browser brand | Current state | Python tests | Frontend tests | Latest commit |
 |---|---|---|---|---|---|---|
-| 01 | Teacher FAQ Retrieval Assistant | **Policy Desk** | Complete browser app + Vercel deployment | **98 passed** | **37 passed / 11 files** | `1a3e0d2` |
-| 02 | Lesson Plan Prompt Workflow | **Lesson Studio** | Complete browser app + Vercel deployment | **140 passed** | No test script configured | `b97be1c` |
-| 03 | Classroom Notice Summarization Pipeline | **Notice Studio** | Complete browser app + Vercel deployment | **102 passed** | **42 passed / 10 files** | `c469717` |
-| 04 | Study Flashcard Generation Service | **Lesson Foundry** | Complete browser app + Vercel deployment | **153 passed** | **40 passed / 9 files** | `b53b2cf` |
-| 05 | Education Helpdesk Routing Assistant | **Triage Desk** | Complete browser app + Vercel deployment | **182 passed** | Production build | `6a04882` |
-| 06 | Exam Rubric Interpretation Assistant | **Rubric Lens** | Complete browser app + Vercel deployment | **185 passed** | Production build | `d2a00d3` |
-| 07 | Curriculum Vocabulary Companion | **Wordbank** | Complete browser app + Vercel deployment | **194 passed** | Production build | `df05a52` |
+| 01 | Teacher FAQ Retrieval Assistant | **Policy Desk** | Complete browser app + Vercel deployment | **98 passed** | **37 passed / 11 files** | `0739085` |
+| 02 | Lesson Plan Prompt Workflow | **Lesson Studio** | Complete browser app + Vercel deployment | **140 passed** | No test script configured | `4fadb67` |
+| 03 | Classroom Notice Summarization Pipeline | **Notice Studio** | Complete browser app + Vercel deployment | **102 passed** | **42 passed / 10 files** | `d65b728` |
+| 04 | Study Flashcard Generation Service | **Lesson Foundry** | Complete browser app + Vercel deployment | **153 passed** | **40 passed / 9 files** | `d59b9f7` |
+| 05 | Education Helpdesk Routing Assistant | **Triage Desk** | Complete browser app + Vercel deployment | **182 passed** | Production build | `36d761e` |
+| 06 | Exam Rubric Interpretation Assistant | **Rubric Lens** | Complete browser app + Vercel deployment | **185 passed** | Production build | `8ef855f` |
+| 07 | Curriculum Vocabulary Companion | **Wordbank** | Complete browser app + Vercel deployment | **194 passed** | Production build | `192a010` |
 
 ### B-track projects (B4–B9)
 
@@ -219,7 +219,7 @@ All temporary QA servers used for Project 3 (ports 8013/8014) were stopped. No p
 
 **Repo:** <https://github.com/fatimamuhammadbashir/teacher-faq-retrieval-assistant>
 **Local:** `C:\Users\PC\FIP-Capstone\Beginner\01-Teacher-FAQ-Retrieval-Assistant`
-**State:** Complete. Commit `1a3e0d2`.
+**State:** Complete. Commit `0739085`.
 **Live:** <https://fip-policy-desk.vercel.app>
 
 ### What it does
@@ -294,7 +294,7 @@ Development mode: Python API on port 8000 + Vite on port 5173.
 
 **Repo:** <https://github.com/fatimamuhammadbashir/lesson-plan-prompt-workflow>
 **Local:** `C:\Users\PC\FIP-Capstone\Beginner\02-Lesson-Plan-Prompt-Workflow`
-**State:** Complete prototype. Repo clean at `b97be1c`.
+**State:** Complete prototype. Repo clean at `4fadb67`.
 **Live:** <https://fip-lesson-studio.vercel.app>
 
 ### What it does
@@ -350,7 +350,7 @@ Default ports: API/UI on 8000, Vite dev server on 5173.
 
 **Repo:** <https://github.com/fatimamuhammadbashir/classroom-notice-summarization-pipeline>
 **Local:** `C:\Users\PC\FIP-Capstone\Beginner\03-Classroom-Notice-Summarization-Pipeline`
-**State:** Complete. Commit `c469717`.
+**State:** Complete. Commit `d65b728`.
 **Live:** <https://fip-notice-studio.vercel.app>
 
 ### What it does
@@ -426,7 +426,7 @@ Open <http://127.0.0.1:8000>. Vite development port is **5174**; API proxy targe
 
 **Repo:** <https://github.com/fatimamuhammadbashir/study-flashcard-generation-service>
 **Local:** `C:\Users\PC\FIP-Capstone\Beginner\04-Study-Flashcard-Generation-Service`
-**State:** Complete browser app, CLI, JSON API and deployment. **153 Python tests + 40 frontend tests pass.** Clean at `b53b2cf`.
+**State:** Complete browser app, CLI, JSON API and deployment. **153 Python tests + 40 frontend tests pass.** Clean at `d59b9f7`.
 **Live:** <https://fip-lesson-foundry.vercel.app>
 
 ### What it does
@@ -478,7 +478,7 @@ Static Vite build plus `api/index.py`. Vercel rewrites `/api/*` to the function 
 
 **Repo:** <https://github.com/fatimamuhammadbashir/education-helpdesk-routing-assistant>
 **Local:** `C:\Users\PC\FIP-Capstone\Beginner\05-Education-Helpdesk-Routing-Assistant`
-**State:** Complete browser app, CLI, JSON API and deployment. **182 Python tests pass.** Clean at `6a04882`.
+**State:** Complete browser app, CLI, JSON API and deployment. **182 Python tests pass.** Clean at `36d761e`.
 **Live:** <https://fip-triage-desk.vercel.app>
 
 ### What it does
@@ -518,7 +518,7 @@ Vite development port is **5176**. Runtime storage defaults to `var/` locally an
 
 **Repo:** <https://github.com/fatimamuhammadbashir/exam-rubric-interpretation-assistant>
 **Local:** `C:\Users\PC\FIP-Capstone\Beginner\06-Exam-Rubric-Interpretation-Assistant`
-**State:** Complete browser app, CLI, JSON API and deployment. **185 Python tests pass.** Clean at `d2a00d3`.
+**State:** Complete browser app, CLI, JSON API and deployment. **185 Python tests pass.** Clean at `8ef855f`.
 **Live:** <https://fip-rubric-lens.vercel.app>
 
 ### What it does
@@ -558,7 +558,7 @@ Vite development port is **5177**. Runtime storage defaults to `var/` locally an
 
 **Repo:** <https://github.com/fatimamuhammadbashir/curriculum-vocabulary-companion>
 **Local:** `C:\Users\PC\FIP-Capstone\Beginner\07-Curriculum-Vocabulary-Companion`
-**State:** Complete browser app, CLI, JSON API and deployment. **194 Python tests pass.** Clean at `df05a52`.
+**State:** Complete browser app, CLI, JSON API and deployment. **194 Python tests pass.** Clean at `192a010`.
 **Live:** <https://fip-wordbank.vercel.app>
 
 ### What it does
@@ -883,13 +883,13 @@ git push -u origin main
 | Check | Result |
 |---|---|
 | All 13 project working trees clean after pushes | Yes |
-| Project 1 pushed | `1a3e0d2` |
-| Project 2 pushed | `b97be1c` |
-| Project 3 pushed | `c469717` |
-| Project 4 complete | `b53b2cf` |
-| Project 5 complete | `6a04882` |
-| Project 6 complete | `d2a00d3` |
-| Project 7 complete | `df05a52` |
+| Project 1 pushed | `0739085` |
+| Project 2 pushed | `4fadb67` |
+| Project 3 pushed | `d65b728` |
+| Project 4 complete | `d59b9f7` |
+| Project 5 complete | `36d761e` |
+| Project 6 complete | `8ef855f` |
+| Project 7 complete | `192a010` |
 | B4-B9 already clean and current | Yes |
 | Secrets/build/runtime files staged | None found |
 | Central handoff repo | Updated separately |
