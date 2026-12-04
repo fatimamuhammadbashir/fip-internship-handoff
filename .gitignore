@@ -1,0 +1,8 @@
+# The capstone repos are cloned separately and must not become gitlinks here.
+Beginner/
+
+# Local scratch files
+*.zip
+*.7z
+Thumbs.db
+.DS_Store
