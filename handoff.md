@@ -7,7 +7,17 @@
 
 This repository is a **central handoff only**. The actual code lives in 13 separate GitHub repositories: seven FIP Beginner capstones and six B-track projects (B4–B9). All of them are pushed to `main`. The working trees are clean as of this snapshot.
 
-> **No live URL is claimed.** Nothing has been deployed to Vercel yet. Vercel CLI is installed but logged out, and the browser apps use Python HTTP servers that need a hosting decision before deployment.
+> **Live deployment verified on 4 December 2026.** All seven Beginner capstones are deployed to Vercel and each was checked end-to-end:
+>
+> - Policy Desk - <https://fip-policy-desk.vercel.app>
+> - Lesson Studio - <https://fip-lesson-studio.vercel.app>
+> - Notice Studio - <https://fip-notice-studio.vercel.app>
+> - Lesson Foundry - <https://fip-lesson-foundry.vercel.app>
+> - Triage Desk - <https://fip-triage-desk.vercel.app>
+> - Rubric Lens - <https://fip-rubric-lens.vercel.app>
+> - Wordbank - <https://fip-wordbank.vercel.app>
+>
+> Vercel functions use ephemeral `/tmp` storage, so records created on the live demos may reset when a function instance recycles. Run the local browser server for persistent data.
 
 ---
 
@@ -17,13 +27,13 @@ This repository is a **central handoff only**. The actual code lives in 13 separ
 
 | # | Project | Browser brand | Current state | Python tests | Frontend tests | Latest commit |
 |---|---|---|---|---|---|---|
-| 01 | Teacher FAQ Retrieval Assistant | **Policy Desk** | Complete browser app + local JSON API | **98 passed** | **37 passed / 11 files** | `eaed914` |
-| 02 | Lesson Plan Prompt Workflow | **Lesson Studio** | Complete browser app + local JSON API | **140 passed** | No test script configured | `d26c1ef` |
-| 03 | Classroom Notice Summarization Pipeline | **Notice Studio** | Complete browser app + local JSON API | **102 passed** | **42 passed / 10 files** | `772fa4b` |
-| 04 | Study Flashcard Generation Service | **Lesson Foundry** (planned) | Backend service WIP; browser app not built | **141 passed** | Not built yet | `4458e94` |
-| 05 | Education Helpdesk Routing Assistant | — | Complete CLI prototype | **158 passed** | Not applicable | `7f52ab5` |
-| 06 | Exam Rubric Interpretation Assistant | — | Complete CLI prototype | **163 passed** | Not applicable | `7b80fc5` |
-| 07 | Curriculum Vocabulary Companion | — | Complete CLI prototype | **174 passed** | Not applicable | `7b011aa` |
+| 01 | Teacher FAQ Retrieval Assistant | **Policy Desk** | Complete browser app + Vercel deployment | **98 passed** | **37 passed / 11 files** | `1a3e0d2` |
+| 02 | Lesson Plan Prompt Workflow | **Lesson Studio** | Complete browser app + Vercel deployment | **140 passed** | No test script configured | `b97be1c` |
+| 03 | Classroom Notice Summarization Pipeline | **Notice Studio** | Complete browser app + Vercel deployment | **102 passed** | **42 passed / 10 files** | `c469717` |
+| 04 | Study Flashcard Generation Service | **Lesson Foundry** | Complete browser app + Vercel deployment | **153 passed** | **40 passed / 9 files** | `b53b2cf` |
+| 05 | Education Helpdesk Routing Assistant | **Triage Desk** | Complete browser app + Vercel deployment | **182 passed** | Production build | `6a04882` |
+| 06 | Exam Rubric Interpretation Assistant | **Rubric Lens** | Complete browser app + Vercel deployment | **185 passed** | Production build | `d2a00d3` |
+| 07 | Curriculum Vocabulary Companion | **Wordbank** | Complete browser app + Vercel deployment | **194 passed** | Production build | `df05a52` |
 
 ### B-track projects (B4–B9)
 
@@ -168,10 +178,15 @@ After that, `git push` succeeded. Do this first if a push is rejected on the new
 | 03 Notice Studio | `py -3.13 -m unittest discover -s tests` | **102 passed** |
 | 03 Notice Studio frontend | `cd frontend; npm test` | **42 passed / 10 files** |
 | 03 Notice Studio frontend | `cd frontend; npm run build` | Passed: 338.34 kB JS / 102.59 kB gzip; 46.41 kB CSS / 9.27 kB gzip |
-| 04 Flashcards | `py -3.13 -m unittest discover -s tests` | **141 passed** (existing engine tests) |
-| 05 Helpdesk | `py -3.13 -m unittest discover -s tests` | **158 passed** |
-| 06 Rubrics | `py -3.13 -m unittest discover -s tests` | **163 passed** |
-| 07 Vocabulary | `py -3.13 -m unittest discover -s tests` | **174 passed** |
+| 04 Lesson Foundry | `py -3.13 -m unittest discover -s tests` | **153 passed** |
+| 04 Lesson Foundry frontend | `cd frontend; npm test` | **40 passed / 9 files** |
+| 05 Triage Desk | `py -3.13 -m unittest discover -s tests` | **182 passed** |
+| 06 Rubric Lens | `py -3.13 -m unittest discover -s tests` | **185 passed** |
+| 04 Lesson Foundry frontend | `cd frontend; npm run build` | Passed: 339.99 kB JS / 102.93 kB gzip; 37.37 kB CSS / 7.89 kB gzip |
+| 05 Triage Desk frontend | `cd frontend; npm run build` | Passed |
+| 06 Rubric Lens frontend | `cd frontend; npm run build` | Passed |
+| 07 Wordbank | `py -3.13 -m unittest discover -s tests` | **194 passed** |
+| 07 Wordbank frontend | `cd frontend; npm run build` | Passed |
 
 ### Browser QA already completed
 
@@ -204,7 +219,8 @@ All temporary QA servers used for Project 3 (ports 8013/8014) were stopped. No p
 
 **Repo:** <https://github.com/fatimamuhammadbashir/teacher-faq-retrieval-assistant>
 **Local:** `C:\Users\PC\FIP-Capstone\Beginner\01-Teacher-FAQ-Retrieval-Assistant`
-**State:** Complete. Commit `eaed914`.
+**State:** Complete. Commit `1a3e0d2`.
+**Live:** <https://fip-policy-desk.vercel.app>
 
 ### What it does
 
@@ -278,7 +294,8 @@ Development mode: Python API on port 8000 + Vite on port 5173.
 
 **Repo:** <https://github.com/fatimamuhammadbashir/lesson-plan-prompt-workflow>
 **Local:** `C:\Users\PC\FIP-Capstone\Beginner\02-Lesson-Plan-Prompt-Workflow`
-**State:** Complete prototype. Repo clean at `d26c1ef`.
+**State:** Complete prototype. Repo clean at `b97be1c`.
+**Live:** <https://fip-lesson-studio.vercel.app>
 
 ### What it does
 
@@ -333,7 +350,8 @@ Default ports: API/UI on 8000, Vite dev server on 5173.
 
 **Repo:** <https://github.com/fatimamuhammadbashir/classroom-notice-summarization-pipeline>
 **Local:** `C:\Users\PC\FIP-Capstone\Beginner\03-Classroom-Notice-Summarization-Pipeline`
-**State:** Complete. Commit `772fa4b`.
+**State:** Complete. Commit `c469717`.
+**Live:** <https://fip-notice-studio.vercel.app>
 
 ### What it does
 
@@ -404,269 +422,175 @@ Open <http://127.0.0.1:8000>. Vite development port is **5174**; API proxy targe
 
 ---
 
-## 8. Project 04 — Study Flashcard Generation Service (WIP)
+## 8. Project 04 - Study Flashcard Generation Service (Lesson Foundry)
 
 **Repo:** <https://github.com/fatimamuhammadbashir/study-flashcard-generation-service>
 **Local:** `C:\Users\PC\FIP-Capstone\Beginner\04-Study-Flashcard-Generation-Service`
-**State:** Backend service layer committed as a coherent WIP at `4458e94`. Browser app and web server are **not built**.
-
-### What already works
-
-The original deterministic engine is intact:
-
-- Loads `.json`, `.txt`, and `.md` lessons with page references.
-- Generates definition, function, requirement, property, date, and cloze cards.
-- Validates every answer against the full lesson, the cited page, and the quoted source excerpt.
-- Rejects unsupported, generic, pronoun-based, or malformed candidates.
-- Detects duplicate cards with a configurable similarity threshold.
-- Supports `approve`, `reject`, and `edit` review actions.
-- Requires `--allow-unsupported` for ungrounded teacher edits; those cards become overrides.
-- Exports approved, grounded cards to CSV, Markdown, or JSON.
-- Logs failures without storing lesson text, excerpts, or full answers.
-
-**Existing test result: 141 tests passed.** The new service module is **not yet covered by dedicated automated tests**; it was validated with a manual smoke test.
-
-### New WIP modules committed
-
-| File | What was added |
-|---|---|
-| `src/lesson_input.py` | `parse_lesson_text(...)` for pasted/API text while preserving `load_lesson_file(...)` |
-| `src/pipeline.py` | `generate_deck_from_lesson(...)` to reuse an already-parsed lesson |
-| `src/storage.py` | `load_deck_by_id`, `list_decks`, `count_decks`, `deck_summary`, `render_export` (in-memory exports) |
-| `src/service.py` | `StudyService` and `build_service(...)` coordinating parse, validate, generate, list, load, review, export, failures, counts |
-
-`StudyService` methods:
-
-```text
-generate_text, parse_text, validate_text, list_lessons, lesson_detail,
-deck, decks, review, export, failures, counts, summary
-```
-
-### Manual smoke test result
-
-Run against a temporary store with a two-page photosynthesis lesson:
-
-```text
-validate 2 239 Pasted Lesson
-generate DECK-20261204-062602-F43597 4 pass True
-list 1 Pasted Lesson 4
-load DECK-20261204-062602-F43597 4
-review approved 1
-export DECK-...-approved.csv 1
-md DECK-...-approved.md
-json DECK-...-approved.json 3640
-counts {'saved_decks': 1, 'failures_logged': 0}
-```
-
-Parsing, generation, listing, loading, approval, all three export formats, and counts worked.
-
-### Configuration
-
-`config.json` currently sets:
-
-| Setting | Value |
-|---|---|
-| Minimum lesson characters | 100 |
-| Maximum lesson characters | 50,000 |
-| Allowed extensions | `.json`, `.txt`, `.md` |
-| Maximum pages | 30 |
-| Maximum generated cards | 30 |
-| Maximum answer characters | 300 |
-| Minimum answer characters | 3 |
-| Duplicate similarity threshold | 0.82 |
-| Deck directory | `var/decks` |
-| Failure log | `var/logs/failures.jsonl` |
-
-Review statuses: `pending`, `approved`, `rejected`.
-
-### What is still missing
-
-1. `src/web_server.py` — stdlib JSON API and static SPA hosting.
-2. `serve-ui` subcommand in `src/cli.py`.
-3. `tests/test_web_server.py` — API and static-hosting tests.
-4. Dedicated `StudyService` tests.
-5. `frontend/` — React 19 + TypeScript + Vite app.
-6. README update describing the browser app.
-7. Browser QA and accessibility audit.
-8. Deployment.
-
-### Planned browser design
-
-Working name: **Lesson Foundry**.
-
-| Route | Screen |
-|---|---|
-| `/` | Paste/import a lesson and generate a deck |
-| `/decks` | Saved decks with quality and review counts |
-| `/decks/:deckId` | Deck detail, card review, export |
-| `/failures` | Failure log |
-| `/how-it-works` | Grounding, duplicate, override, and privacy rules |
-| `*` | Not found |
-
-Suggested API surface, mirroring Project 3’s stdlib server:
-
-```text
-GET  /api/health
-GET  /api/meta
-GET  /api/lessons
-GET  /api/lessons/{id}
-POST /api/validate
-GET  /api/decks?limit=N
-POST /api/decks
-GET  /api/decks/{id}
-POST /api/decks/{id}/review
-GET  /api/decks/{id}/export?format=csv|md|json
-GET  /api/failures?limit=N
-```
-
-This endpoint list is **planned, not implemented**. Reuse Project 3’s `src/web_server.py` for routing, JSON responses, CSP/security headers, local CORS, and SPA fallback.
-
-Planned ports: Vite **5175**, API **8000**. Port 8000 is used by Project 1 on this machine, so use another port (for example 8015) during Project 4 testing or stop the other server.
-
-### Project 4 resume checklist
-
-1. `git pull` in the Project 4 repo.
-2. Run `py -3.13 -m unittest discover -s tests -v` and confirm 141 tests.
-3. Add `tests/test_service.py` covering parse, validate, generate, list, load, review, export, failures, and counts against a temporary root.
-4. Copy the Project 3 server pattern into `src/web_server.py`; expose the planned endpoints.
-5. Add `serve-ui` to `src/cli.py` with `--host`, `--port`, `--static-dir`.
-6. Add `tests/test_web_server.py` for health, meta, lessons, validate, generate, deck detail, review, export, failures, CORS/security headers, and SPA fallback.
-7. Scaffold `frontend/` from Project 3; keep React 19, TypeScript, Vite, React Router, Lucide, Vitest, and Testing Library.
-8. Implement the five routes and all loading/empty/error states.
-9. Run `npm test`, `npm run build`, browser QA at 1440/768/390/320 px, and an axe audit.
-10. Update the README with commands, endpoints, test counts, accessibility results, and privacy notes.
-11. Commit and push. Deployment stays blocked until the Vercel decision below.
-
-### Important boundaries
-
-- Do not add a paid model or fake AI feature.
-- Every card must remain grounded in the supplied lesson.
-- Cards start `pending`.
-- Default export is `approved` + grounded only; overrides are excluded unless `include_overrides`.
-- Unsupported edits require explicit `allow_unsupported`, become `override: true`, and set deck quality to `needs_attention`.
-- Failure logs must never store lesson text, excerpts, or full answers.
-- There is no `app.py`; entry points are `flashcards.py`, `python -m src.cli`, and `python -m src`.
-
----
-
-## 9. Project 05 — Education Helpdesk Routing Assistant
-
-**Repo:** <https://github.com/fatimamuhammadbashir/education-helpdesk-routing-assistant>
-**Local:** `C:\Users\PC\FIP-Capstone\Beginner\05-Education-Helpdesk-Routing-Assistant`
-**State:** Complete CLI prototype. **158 tests pass.** Clean at `7f52ab5`.
+**State:** Complete browser app, CLI, JSON API and deployment. **153 Python tests + 40 frontend tests pass.** Clean at `b53b2cf`.
+**Live:** <https://fip-lesson-foundry.vercel.app>
 
 ### What it does
 
-Parses school support tickets from JSON, text, or Markdown; applies 13 explicit category prompts; scores routing confidence from category separation and evidence strength; auto-routes clear tickets; sends borderline tickets to human review and low-confidence tickets to Helpdesk Triage with follow-up questions. It never guesses a department.
+The deterministic flashcard engine is unchanged: it parses `.json`, `.txt` and `.md` lessons, generates definition, cloze, date and list cards, validates every answer against the full lesson, the cited page and the quoted excerpt, removes duplicates, supports approve/reject/edit review, records unsupported edits as explicit overrides, exports approved grounded cards, and writes privacy-safe failure events.
 
-Supports human review, manual override with a required reason, and a privacy-safe JSONL audit trail.
+The browser app adds:
 
-### Run it
+- A lesson workshop with paste, file upload, sample lessons and a validation preview.
+- Saved decks with quality and review counts.
+- Per-card review with grounding evidence, review history and an explicit override path.
+- CSV, Markdown and JSON export controls.
+- A failure-log view that shows causes, pages and rules without lesson text.
+- A method page covering grounding, duplicates, overrides and export rules.
+
+### Routes
+
+`/`, `/decks`, `/decks/:deckId`, `/failures`, `/how-it-works`, 404.
+
+### Local run
+
+```powershell
+cd C:\Users\PC\FIP-Capstone\Beginner\04-Study-Flashcard-Generation-Service
+py -3.13 -m unittest discover -s tests -v
+cd frontend
+npm install
+npm test
+npm run build
+cd ..
+python app.py serve-ui
+```
+
+Vite development port is **5175**. Production storage defaults to `var/` locally and `/tmp/var` on Vercel.
+
+### Deployment notes
+
+Static Vite build plus `api/index.py`. Vercel rewrites `/api/*` to the function and presents `/api/index` to Python, so the browser sends `X-Original-Path` and the wrapper restores it before the existing handler runs. Routes use filesystem-first handling so JavaScript and CSS are not swallowed by the SPA fallback.
+
+### Important boundaries
+
+- Every card remains grounded in the supplied lesson.
+- Cards start `pending`; nothing is auto-approved.
+- Default export is approved + grounded only; overrides are opt-in.
+- Failure logs never store lesson text, excerpts or full answers.
+
+---
+
+## 9. Project 05 - Education Helpdesk Routing Assistant (Triage Desk)
+
+**Repo:** <https://github.com/fatimamuhammadbashir/education-helpdesk-routing-assistant>
+**Local:** `C:\Users\PC\FIP-Capstone\Beginner\05-Education-Helpdesk-Routing-Assistant`
+**State:** Complete browser app, CLI, JSON API and deployment. **182 Python tests pass.** Clean at `6a04882`.
+**Live:** <https://fip-triage-desk.vercel.app>
+
+### What it does
+
+Parses school support tickets from JSON, text or Markdown; applies 13 explicit category prompts; scores confidence from category separation and evidence strength; auto-routes clear tickets; sends borderline tickets to human review and low-confidence tickets to Helpdesk Triage with follow-up questions. It never guesses a department.
+
+The browser app adds a ticket composer, sample rail, review queue, per-ticket evidence and score inspection, review resolution, reasoned overrides, and a privacy-safe audit-event view.
+
+### Routes
+
+`/`, `/queue`, `/tickets/:ticketId`, `/events`, `/how-it-works`, 404.
+
+### Local run
 
 ```powershell
 cd C:\Users\PC\FIP-Capstone\Beginner\05-Education-Helpdesk-Routing-Assistant
 py -3.13 -m unittest discover -s tests -v
-python demo.py
-
-python helpdesk.py route data/tickets/sample_tickets.json
-python helpdesk.py route data/tickets/uncertain_tickets.json
-python helpdesk.py queue
-python helpdesk.py events --limit 20
+cd frontend
+npm install
+npm run build
+cd ..
+python helpdesk.py serve-ui
 ```
 
-Commands: `categories`, `parse`, `route`, `show`, `queue`, `review`, `override`, `events`.
+Vite development port is **5176**. Runtime storage defaults to `var/` locally and `/tmp/var` on Vercel.
 
-### Evidence
+### Boundaries
 
-- 158 tests.
-- 15 clear sample tickets + 4 uncertain tickets + a text-format ticket.
-- Demo writes `outputs/demo_transcript.md`.
-- Only the Python standard library; no network calls, API keys, or paid services.
-
-### Remaining work
-
-No browser UI and no deployment. If the portfolio needs a web demo, add a stdlib API and React app using the Project 3 pattern, or keep it as a documented CLI project.
+- Categories and weights are fixed configuration, not a generative model.
+- Uncertain tickets stay in the review queue until a person resolves them.
+- Overrides require a written reason and remain in the audit history.
+- Event logs store identifiers and outcomes, never request text.
 
 ---
 
-## 10. Project 06 — Exam Rubric Interpretation Assistant
+## 10. Project 06 - Exam Rubric Interpretation Assistant (Rubric Lens)
 
 **Repo:** <https://github.com/fatimamuhammadbashir/exam-rubric-interpretation-assistant>
 **Local:** `C:\Users\PC\FIP-Capstone\Beginner\06-Exam-Rubric-Interpretation-Assistant`
-**State:** Complete CLI prototype. **163 tests pass.** Clean at `7b80fc5`.
+**State:** Complete browser app, CLI, JSON API and deployment. **185 Python tests pass.** Clean at `d2a00d3`.
+**Live:** <https://fip-rubric-lens.vercel.app>
 
 ### What it does
 
-Loads a rubric, extracts and normalizes criteria, drafts student-facing explanations from rubric evidence, generates a human reviewer checklist, and flags internal rubric mismatches. It **never scores student work and never assigns a final grade**; `final_grade` remains `null` before and after review.
+Loads a rubric, extracts and normalizes criteria, draft student-facing explanations from rubric evidence, generates a human reviewer checklist, and flags internal rubric mismatches. It **never scores student work and never assigns a final grade**; `final_grade` remains `null` before and after review.
 
-Critical mismatches block approval; warnings require an acknowledging note. Approval covers explanatory wording only.
+The browser app adds sample loading, full criterion and level inspection, mismatch evidence, explanatory-draft review, the reviewer checklist, and approve / request-changes / reject decisions. Critical mismatches block approval; warnings need an acknowledging note.
 
-### Run it
+### Routes
+
+`/`, `/analyses`, `/analyses/:analysisId`, `/how-it-works`, 404.
+
+### Local run
 
 ```powershell
 cd C:\Users\PC\FIP-Capstone\Beginner\06-Exam-Rubric-Interpretation-Assistant
 py -3.13 -m unittest discover -s tests -v
-python demo.py
-
-python rubrics.py extract data/rubrics/sample_rubric.json
-python rubrics.py flags data/rubrics/sample_rubric.json
-python rubrics.py explain data/rubrics/sample_rubric.json
-python rubrics.py checklist data/rubrics/sample_rubric.json
-python rubrics.py analyze data/rubrics/sample_rubric.json
+cd frontend
+npm install
+npm run build
+cd ..
+python rubrics.py serve-ui
 ```
 
-Commands: `extract`, `flags`, `explain`, `checklist`, `analyze`, `review`.
+Vite development port is **5177**. Runtime storage defaults to `var/` locally and `/tmp/var` on Vercel.
 
-### Evidence
+### Boundaries
 
-- 163 tests.
-- Two clean sample rubrics + one intentionally mismatched rubric.
-- Six global reviewer checks plus four checks per criterion.
-- Deterministic demo writes `outputs/demo_transcript.md`.
-- No network, API key, or paid service.
-
-### Remaining work
-
-No browser UI and no deployment.
+- Explanatory drafts only; no student score and no final grade.
+- A named human reviewer must approve drafts before explanatory use.
+- Critical mismatch flags block approval.
+- The assistant cannot approve its own output.
 
 ---
 
-## 11. Project 07 — Curriculum Vocabulary Companion
+## 11. Project 07 - Curriculum Vocabulary Companion (Wordbank)
 
 **Repo:** <https://github.com/fatimamuhammadbashir/curriculum-vocabulary-companion>
 **Local:** `C:\Users\PC\FIP-Capstone\Beginner\07-Curriculum-Vocabulary-Companion`
-**State:** Complete CLI prototype, published on GitHub. **174 tests pass.** Clean at `7b011aa`.
+**State:** Complete browser app, CLI, JSON API and deployment. **194 Python tests pass.** Clean at `df05a52`.
+**Live:** <https://fip-wordbank.vercel.app>
 
 ### What it does
 
-A reviewed course glossary of 12 computing terms with aliases, learner-level definitions, learning hints, related terms, common misconceptions, worked examples, and review provenance. Supports exact/alias lookup, deterministic spelling suggestions, worked examples, and feedback capture.
+A reviewed course glossary of 12 computing terms with aliases, learner-level definitions, learning hints, related terms, common misconceptions, worked examples and review provenance. Supports exact/alias lookup, deterministic spelling suggestions, worked examples and feedback capture.
 
-Unknown terms return `not_found` and **no generated definition**. Feedback is appended to local JSONL without copying definitions.
+The browser app adds a lookup workspace, full glossary browsing with level filtering and search, a term page with every reviewed definition, worked examples, related terms and provenance, a feedback form, and a content/privacy method page.
 
-### Run it
+### Routes
+
+`/`, `/glossary`, `/terms/:termId`, `/how-it-works`, 404.
+
+### Local run
 
 ```powershell
 cd C:\Users\PC\FIP-Capstone\Beginner\07-Curriculum-Vocabulary-Companion
 py -3.13 -m unittest discover -s tests -v
-
-python -B -X utf8 vocab.py glossary
-python -B -X utf8 vocab.py lookup algorithm --level beginner
-python -B -X utf8 vocab.py lookup "application programming interface" --level intermediate
-python -B -X utf8 vocab.py example debugging
-python -B -X utf8 vocab.py feedback algorithm --rating helpful
-python -B -X utf8 vocab.py validate
+cd frontend
+npm install
+npm run build
+cd ..
+python vocab.py serve-ui
 ```
 
-### Evidence
+Vite development port is **5178**. Feedback storage defaults to `var/` locally and `/tmp/var/feedback` on Vercel.
 
-- 174 tests.
-- 12 reviewed terms.
-- Unknown-term path returns a non-zero exit code, no definition, and suggestions.
-- No third-party packages, network calls, API keys, or credentials.
+### Boundaries
 
-### Remaining work
-
-No browser UI and no deployment.
+- Definitions and examples come only from the reviewed glossary.
+- Unknown or ambiguous terms are returned honestly, with suggestions where available.
+- Feedback never copies definition text.
+- There is no generated definition and no external model in the lookup path.
 
 ---
 
@@ -764,82 +688,111 @@ Rules:
 - Never commit real API keys, tokens, passwords, `.env` files, virtual environments, dependency folders, build output, runtime decks/results/logs, or local databases.
 - B8 and B9 require `OPENAI_API_KEY` only in a local `.env`; the repos contain `.env.example` only.
 - B4 uses HTTP Basic auth; do not commit real credentials or production secrets.
-- Frontends must never receive API keys. All current browser apps are local-only and make no external calls.
+- Frontends must never receive API keys. All current browser apps run locally or on Vercel and make no external calls.
 - All capstone datasets and policy/notice/lesson/rubric content are synthetic or explicitly sourced; they are not real school guidance.
 - If a token is ever exposed, revoke it in GitHub settings, generate a new one, and do not rewrite the handoff with the secret.
 - Before each commit: `git status --short`, `git diff --cached --name-only`, and check for `.env`, `node_modules`, `dist`, `var`, `coverage`, and large files.
 
 ---
 
-## 14. Vercel and hosting status
+## 14. Vercel deployment status (verified)
 
-### Current status
+### Account and projects
 
-- Vercel CLI **68.2.0** is installed.
-- `vercel whoami` reports **Logged out**.
-- **No deployment has been made.**
-- **No live URL exists for any project.**
-- Do not put an unverified URL in a README, résumé, or portfolio.
+Vercel account: `fatimamuhammadbashir79-7749`
+Team: `fatima-fdbd`
+All seven projects are deployed to production and were verified on 4 December 2026.
 
-### Why deployment is not a one-command static deploy
+| # | Project | Live URL | Vercel project |
+|---|---|---|---|
+| 01 | Policy Desk | <https://fip-policy-desk.vercel.app> | `fip-policy-desk` |
+| 02 | Lesson Studio | <https://fip-lesson-studio.vercel.app> | `fip-lesson-studio` |
+| 03 | Notice Studio | <https://fip-notice-studio.vercel.app> | `fip-notice-studio` |
+| 04 | Lesson Foundry | <https://fip-lesson-foundry.vercel.app> | `fip-lesson-foundry` |
+| 05 | Triage Desk | <https://fip-triage-desk.vercel.app> | `fip-triage-desk` |
+| 06 | Rubric Lens | <https://fip-rubric-lens.vercel.app> | `fip-rubric-lens` |
+| 07 | Wordbank | <https://fip-wordbank.vercel.app> | `fip-wordbank` |
 
-Projects 1, 2, and 3 are not static-only sites:
+### Architecture
 
-- The React app is built into `frontend/dist/`.
-- A Python standard-library HTTP server serves both the built SPA and the JSON API on one port.
-- Deploying only `frontend/dist/` to Vercel would produce a broken app because `/api/*` would not exist.
-- Vercel’s static hosting does not run these long-lived Python HTTP servers as-is.
+Each app is a static Vite build in `frontend/dist` plus one Python function at `api/index.py`:
 
-Project 4 will have the same shape once its web layer exists. Projects 5–7 are CLI-only, so Vercel is not applicable unless a browser demo is built.
+- The function imports the project's existing service and web handler.
+- Runtime storage is redirected to `/tmp/var` because the deployed filesystem is read-only.
+- `vercel.json` sets `framework: "vite"`, the frontend build/install commands, `outputDirectory`, and filesystem-first routes.
+- `/api/(.*)` rewrites to `/api/index`; the SPA fallback runs only after filesystem checks, so assets load correctly.
+- Flask/FastAPI were not introduced. The Python standard library remains the only backend dependency.
 
-### Viable options
+### Critical routing fix
 
-1. **Python-capable host** (Render, Fly.io, Railway, or a VPS) for Projects 1–3 and later 4. This preserves the current single-port architecture and is the least risky path.
-2. **Vercel with serverless adaptation** — rewrite the API handlers as Vercel Python functions and deploy the Vite frontend separately. This requires real code changes and end-to-end testing; it is not just `vercel deploy`.
-3. **Static portfolio on Vercel + separate live demos** — a portfolio index can be static, with each app hosted where its Python API runs. This is often the cleanest presentation.
+Vercel gives the Python function the rewritten path `/api/index`, not the original API path. The browser client sends the original path in `X-Original-Path`; each `api/index.py` wrapper validates it starts with `/api/`, restores `self.path`, then delegates to the existing handler. Query strings and dynamic deck/ticket/analysis/term IDs work live.
 
-### Deployment sequence when ready
+### Deployment protection
 
-1. Run `vercel login` and select the correct account/scope.
-2. Choose one hosting option above and document it.
-3. Deploy one project at a time, starting with Project 1.
-4. Verify `GET /api/health`, the SPA routes, and a real search/summarize/generate flow on the deployed URL.
-5. Only then add the live URL to the README and portfolio.
-6. Repeat for Projects 2 and 3; finish Project 4 first.
-7. Record each verified URL and deployment date in this handoff.
+Vercel Authentication (SSO) was disabled on all seven projects so the links are publicly accessible. Protection bypass secrets may still exist on the projects; they are not stored in any repository.
 
-**Blocked until:** `vercel login` plus a hosting-architecture decision.
+### Storage caveat
+
+Vercel functions use ephemeral `/tmp` storage. Records created on the live demos (decks, plans, summaries, tickets, analyses, feedback) can disappear when a function instance recycles. The apps work end-to-end while an instance is warm, but they are not durable multi-user services. For persistent local data, run the browser server locally.
+
+### Verification performed
+
+For every project:
+
+- `/api/health` returned HTTP 200 with the expected service name.
+- The built JavaScript and CSS returned HTTP 200 with the correct content type.
+- A client-side deep link returned the SPA HTML.
+- At least one real workflow was run end-to-end through the live API.
+
+Workflow checks:
+
+- Policy Desk: search returned resolved results from the document index.
+- Lesson Studio: created and reloaded a lesson plan.
+- Notice Studio: summarized and reloaded a notice result.
+- Lesson Foundry: generated a 7-card deck, loaded it, approved a card, and exported approved CSV.
+- Triage Desk: created a 4-ticket batch, saw the review queue and audit records.
+- Rubric Lens: analyzed the clean biology rubric and approved it with `final_grade: null`.
+- Wordbank: looked up `algorithm`, loaded the 12-term glossary and stored feedback.
+
+### Redeploy
+
+```powershell
+cd <project folder>
+vercel deploy --prod --yes --project <project-name>
+```
 
 ---
 
 ## 15. Open items / TODO
 
-### Highest priority
+### Completed
 
-- [ ] Build Project 4 web server, `serve-ui`, tests, and Lesson Foundry frontend.
-- [ ] Add dedicated tests for `StudyService`.
-- [ ] Decide the hosting architecture for Python-backed browser apps.
-- [ ] Run `vercel login`; deploy and verify Projects 1–3 one at a time.
-- [ ] Update READMEs with verified live URLs only after testing.
+- [x] Build Project 4 web server, `serve-ui`, tests and the Lesson Foundry frontend.
+- [x] Add dedicated web-server tests for Project 4.
+- [x] Build browser apps for Projects 5, 6 and 7.
+- [x] Decide the hosting architecture: static Vite + Vercel Python function per app.
+- [x] Deploy and verify all seven Beginner capstones.
+- [x] Add verified live URLs to project READMEs and this handoff.
+- [x] Keep runtime data, `.env`, `node_modules`, `dist`, `var/` and build output out of Git.
 
 ### Quality follow-ups
 
 - [ ] Add a frontend test script and tests to Project 2.
-- [ ] Address or intentionally accept Project 2’s six lint warnings.
-- [ ] Run an axe-core accessibility audit on Projects 1 and 2 (Project 3 is already clean).
-- [ ] Add browser QA notes for Projects 1 and 2 similar to Project 3’s 26/26 record.
-- [ ] Consider a small portfolio index page linking all 13 repos and any live demos.
-- [ ] Confirm whether B1–B3 exist elsewhere; they are absent from this workspace.
+- [ ] Add frontend tests to Projects 5, 6 and 7.
+- [ ] Run axe-core audits on Projects 1, 2, 4, 5, 6 and 7 (Project 3 already has a clean record).
+- [ ] Add recorded browser QA notes for Projects 1, 2, 4, 5, 6 and 7 similar to Project 3's 26/26 record.
+- [ ] Consider a small static portfolio index linking all 13 repos and the seven live demos.
+- [ ] Confirm whether B1-B3 exist elsewhere; they are absent from this workspace.
 - [ ] B6 and B7: complete FIP submission.
 - [ ] B8: capture live OpenAI evidence when credits are available.
 - [ ] B9: test live OpenAI routing when a key is available.
 
 ### Do not regress
 
-- [ ] Keep Python logic, tests, data, and project protections intact.
+- [ ] Keep Python logic, tests, data and project protections intact.
 - [ ] Do not overwrite repositories or force-push.
-- [ ] Do not add fake AI features, invented statistics, or unsupported claims.
-- [ ] Keep every app mobile-first, responsive, accessible, and usable on low bandwidth.
+- [ ] Do not add fake AI features, invented statistics or unsupported claims.
+- [ ] Keep every app mobile-first, responsive, accessible and usable on low bandwidth.
 - [ ] Keep the no-secrets rule.
 
 ---
@@ -858,10 +811,11 @@ py -3.13 -m unittest discover -s tests -v
 ```powershell
 cd frontend
 npm install
-npm test          # Projects 1 and 3
-npm run lint      # Project 2
-npm run build
+npm test          # Projects 1, 3 and 4
+npm run build     # All seven
 ```
+
+Project 2 has lint but no frontend test script. Projects 5, 6 and 7 are type-checked and production-built; their Python suites cover the backend.
 
 ### Browser apps
 
@@ -874,6 +828,18 @@ python app.py serve
 
 # Project 3
 python app.py serve-ui
+
+# Project 4
+python app.py serve-ui
+
+# Project 5
+python helpdesk.py serve-ui
+
+# Project 6
+python rubrics.py serve-ui
+
+# Project 7
+python vocab.py serve-ui
 ```
 
 Then open <http://127.0.0.1:8000>.
@@ -885,7 +851,10 @@ Then open <http://127.0.0.1:8000>.
 | 01 Policy Desk | 8000 | 5173 |
 | 02 Lesson Studio | 8000 | 5173 |
 | 03 Notice Studio | 8000 | 5174 |
-| 04 Lesson Foundry (planned) | 8000, use 8015 if busy | 5175 (planned) |
+| 04 Lesson Foundry | 8000 | 5175 |
+| 05 Triage Desk | 8000 | 5176 |
+| 06 Rubric Lens | 8000 | 5177 |
+| 07 Wordbank | 8000 | 5178 |
 
 Only one app can own port 8000 at a time. Pass `--port` where supported.
 
@@ -914,14 +883,18 @@ git push -u origin main
 | Check | Result |
 |---|---|
 | All 13 project working trees clean after pushes | Yes |
-| Project 1 pushed | `eaed914` |
-| Project 3 pushed | `772fa4b` |
-| Project 4 WIP pushed | `4458e94` |
-| Project 2, 5, 6, 7 already clean and current | Yes |
-| B4–B9 already clean and current | Yes |
+| Project 1 pushed | `1a3e0d2` |
+| Project 2 pushed | `b97be1c` |
+| Project 3 pushed | `c469717` |
+| Project 4 complete | `b53b2cf` |
+| Project 5 complete | `6a04882` |
+| Project 6 complete | `d2a00d3` |
+| Project 7 complete | `df05a52` |
+| B4-B9 already clean and current | Yes |
 | Secrets/build/runtime files staged | None found |
-| Central handoff repo | Created and pushed separately |
-| Vercel login | Still blocked / logged out |
-| Live URLs claimed | None |
+| Central handoff repo | Updated separately |
+| Vercel login | Complete as `fatimamuhammadbashir79-7749` |
+| Live URLs verified | Seven of seven |
+| Live workflow checks | Seven of seven |
 
-If something below disagrees with a project README, the project README is the source of truth for that project’s commands and architecture. This handoff is the source of truth for **cross-project state and next steps**.
+If something below disagrees with a project README, the project README is the source of truth for that project's commands and architecture. This handoff is the source of truth for **cross-project state and next steps**.
